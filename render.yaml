@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: campuspulse
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DB_PATH
+        value: /tmp/campuspulse/events.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_NAME
+        value: CampusPulse Admin
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        value: admin@college.edu
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true
